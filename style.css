@@ -1,5 +1,11 @@
+/* ==========================================================================
+   STYLE.CSS - PORTOFOLIO MAHASISWA (TEMA NEO-BRUTALISM: PINK, KUNING, CREAM)
+   ========================================================================== */
+
+/* 1. Mengimpor font modern dari Google Fonts (Space Grotesk untuk judul, Plus Jakarta Sans untuk teks isi) */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
+/* 2. Variabel Warna Utama (Memudahkan penggantian warna di seluruh halaman) */
 :root {
   --cream: #fffdf7;
   --cream-dark: #f7efe2;
@@ -13,6 +19,7 @@
   --shadow-hover: 8px 8px 0px #1e1b18;
 }
 
+/* 3. Reset Bawaan Browser agar jarak (margin & padding) seragam di semua perangkat */
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +34,7 @@ body {
   background-size: 24px 24px;
   color: var(--ink);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: hidden; /* Mencegah layar bergeser ke samping (horizontal scroll) di HP */
 }
 
 h1,
@@ -37,13 +44,14 @@ h3,
   font-family: "Space Grotesk", sans-serif;
 }
 
+/* Pembatas lebar maksimal konten agar tidak terlalu melebar di layar monitor besar */
 .container {
   max-width: 1080px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* Toast Notification */
+/* 4. Notifikasi Pop-up (Toast) saat tombol Salin Email diklik */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -66,7 +74,7 @@ h3,
   opacity: 1;
 }
 
-/* Navbar */
+/* 5. Navigasi Atas (Navbar Sticky menempel di atas saat di-scroll) */
 .navbar {
   position: sticky;
   top: 0;
@@ -134,7 +142,7 @@ h3,
   transform: translateY(-2px);
 }
 
-/* Marquee Teks Berjalan */
+/* 6. Pita Teks Berjalan (Marquee) */
 .marquee-wrapper {
   background: var(--pink);
   border-bottom: 3px solid var(--ink);
@@ -165,7 +173,7 @@ h3,
   }
 }
 
-/* Hero Section */
+/* 7. Bagian Perkenalan Utama (Hero Section) */
 .hero {
   padding: 56px 0 44px;
 }
@@ -294,7 +302,7 @@ h3,
   margin-bottom: 20px;
 }
 
-/* Baris Akun Sosial Media */
+/* 8. Tombol Tautan Sosial Media & Tombol Aksi */
 .social-quick-bar {
   display: flex;
   flex-wrap: wrap;
@@ -364,7 +372,7 @@ h3,
   background: var(--cream);
 }
 
-/* Bingkai Foto Melayang */
+/* 9. Bingkai Foto Profil Bergaya Window Browser + Animasi Melayang */
 .photo-frame {
   background: var(--cream);
   border: 3px solid var(--ink);
@@ -436,7 +444,7 @@ h3,
   font-weight: 700;
 }
 
-/* Section Umum */
+/* 10. Pengaturan Bagian Konten (Section) */
 .section {
   padding: 56px 0;
 }
@@ -474,7 +482,7 @@ h3,
   color: var(--ink-muted);
 }
 
-/* Keterampilan */
+/* 11. Bagian Daftar Keterampilan */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -543,7 +551,7 @@ h3,
   font-weight: 700;
 }
 
-/* Filter Bar */
+/* 12. Tombol Filter Proyek Interaktif (Dihubungkan ke script.js) */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -583,7 +591,7 @@ h3,
   margin-bottom: 24px;
 }
 
-/* Kartu Proyek & Animasi Filter */
+/* 13. Kartu Karya & Proyek */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -666,7 +674,7 @@ h3,
   font-size: 0.95rem;
 }
 
-/* Animasi Scroll Reveal */
+/* 14. Animasi Muncul Saat Scroll (Scroll Reveal) */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -680,7 +688,7 @@ h3,
   transform: translateY(0);
 }
 
-/* Footer */
+/* 15. Bagian Kaki Halaman (Footer) */
 .footer {
   margin-top: 40px;
   background: var(--pink-soft);
@@ -743,29 +751,145 @@ h3,
   box-shadow: 3px 3px 0px var(--ink);
 }
 
-/* Tampilan Responsif HP */
+/* ==========================================================================
+   16. TAMPILAN RESPONSIF KHUSUS LAYAR HP & TABLET (DI BAWAH 768PX)
+   ========================================================================== */
 @media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* Susun Logo dan Menu Navigasi secara vertikal agar tidak saling bertabrakan */
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .nav-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    padding: 3px 10px;
+  }
+
   .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
   }
 
   .nav-links a {
     font-size: 0.82rem;
-    padding: 4px 6px;
+    padding: 4px 8px;
+    background: rgba(255, 253, 247, 0.55);
+    border: 1.5px solid var(--ink);
+  }
+
+  /* Sesuaikan bagian perkenalan agar foto tampil di atas dan teks proporsional */
+  .hero {
+    padding: 32px 0 28px;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .photo-frame {
     order: -1;
-    max-width: 340px;
+    max-width: 280px;
     margin: 0 auto;
     width: 100%;
   }
 
+  .hero-image {
+    height: 240px;
+  }
+
   .hero-card {
-    padding: 24px;
+    padding: 20px;
+    box-shadow: 4px 4px 0px var(--ink);
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .highlight-pink {
+    padding: 0 8px;
+    margin-top: 4px;
+  }
+
+  .typing-line {
+    font-size: 0.98rem;
+  }
+
+  /* Tombol sosial media & tombol aksi dibuat lebar penuh agar mudah disentuh jempol */
+  .social-quick-bar {
+    gap: 8px;
+  }
+
+  .social-pill {
+    font-size: 0.8rem;
+    padding: 6px 11px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Ubah susunan kartu keterampilan & proyek menjadi 1 kolom penuh agar tidak terpotong */
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .skill-card,
+  .project-card {
+    box-shadow: 4px 4px 0px var(--ink);
+  }
+
+  /* Tombol filter karya disusun rapi 2x2 */
+  .filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  /* Footer & notifikasi disesuaikan dengan lebar layar HP */
+  .footer-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+    font-size: 0.88rem;
   }
 }
